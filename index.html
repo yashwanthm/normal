@@ -174,8 +174,6 @@
   .hero-background canvas { display: block; width: 100%; height: 100%; }
   .hero-background canvas[hidden] { display: none; }
   .headline {
-    /* Preserve the headline colors on the bright hero in Chrome's auto dark mode. */
-    color-scheme: only light;
     font-family: var(--sans);
     font-weight: 800;
     line-height: 1.05;
@@ -189,6 +187,26 @@
   }
   .headline em:first-child { margin-inline-end: .14em; }
   .headline em:last-child { color: var(--lime); }
+  @supports (background-clip: text) {
+    @media screen and (forced-colors: none) {
+      /* Keep Chrome's automatic dark mode from whitening the plain text. */
+      .headline > span {
+        background-image: linear-gradient(var(--ink), var(--ink));
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .headline em {
+        -webkit-text-stroke: 0;
+        /* WebKit skips text shadows when the stroke paints first. */
+        paint-order: normal;
+        text-shadow:
+          .042em 0 var(--ink), -.042em 0 var(--ink),
+          0 .042em var(--ink), 0 -.042em var(--ink),
+          .03em .03em var(--ink), -.03em .03em var(--ink),
+          .03em -.03em var(--ink), -.03em -.03em var(--ink);
+      }
+    }
+  }
   @media (forced-colors: active) {
     .headline em { -webkit-text-stroke: 0; }
   }
@@ -991,7 +1009,7 @@
     <div class="hero-background" aria-hidden="true"><canvas hidden></canvas></div>
     <div class="hero-copy">
       <p class="kicker">Dance Music - 080</p>
-      <h1 class="headline" id="headline">To dance is a<br><em>privilege;</em> to make<br>you do, <em>is mine.</em></h1>
+      <h1 class="headline" id="headline"><span>To dance is a</span><br><em>privilege;</em> <span>to make</span><br><span>you do,</span> <em>is mine.</em></h1>
       <p class="lede">normal is the house project of <strong>Yashwanth Maheshwaram</strong>, based in Bangalore. Bright, warm house with a Detroit lean, deep, raw and acid, built as DJ tools.</p>
       <div class="hero-actions">
         <a class="button" href="#releases">Listen to the music <span aria-hidden="true">↓</span></a>
