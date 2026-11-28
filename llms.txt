@@ -1,60 +1,46 @@
 # normal
 
-normal is the house music project of Yashwanth Maheshwaram, based in Bangalore, India.
+normal is a Bengaluru producer and DJ of bright, hard-grooving house with a Detroit lean.
 
-Warm, groove-led house and Detroit-leaning dance music — built for the floor. Genre range: house, deep house, Detroit house, acid house, with influences from Chicago house, Detroit techno, breakbeat, disco, and electro.
+bright, hard-grooving house with a Detroit lean. future-inspired, rooted in the past, made for the dance floor, NOW
 
-Tagline: *To dance is a privilege; to make you do, is mine.*
+## Artist
 
-## Project facts
+normal is the house project of Yashwanth Maheshwaram, based in Bengaluru. He has spent more than 20 years on dance floors and a decade producing. The sound is bright and warm with a Detroit lean: deep, raw and acid house, with breakbeat when it fits.
 
-- Artist name: normal (always lowercase)
-- Real name: Yashwanth Maheshwaram
-- Based in: Bangalore, India
-- Imprint: Normal Records ("Detroit in spirit")
-- Primary site: https://normalshouse.com/
+For normal, house is everyday feeling celebrated as music, and techno is the future, built with thought and intention. His work sits between the two: future-inspired, respectful of the past, acting now. The lineage runs through Moodymann, Theo Parrish, Mike Huckaby, Rick Wilhite, Masters At Work and Kassem Mosse. What he takes from them is hard groove, brightness and movement.
 
-## Platforms
+He trained in electronics and hears sound as a picture, on a spectrum, while he plays, mixes and masters. Technology is how he makes the music and how he takes the grind out of production and set building.
 
-- SoundCloud: https://soundcloud.com/normaldj
-- Bandcamp: https://normaldj.bandcamp.com
-- Apple Music: https://music.apple.com/artist/normal/1804288244
-- Spotify: https://open.spotify.com/artist/0ow5fWEBIvvrDVDai6No2a
-- Instagram: https://instagram.com/normal.dj
+In 2026 he released seven singles on his own Normal Records and the Foster The Club EP on Mona Records. KiNK called cognite "sick", and Frivolous played normal at Golden Gate, Berlin.
+
+Influences: Moodymann, Theo Parrish, Mike Huckaby, Rick Wilhite, Masters At Work, Kassem Mosse. What normal takes from them: hard groove, brightness, movement.
+
+Formats: DJ, live and hybrid. Rider on request.
+
+Radio: 6 Dec 2026 · Voices FM · Guest mix.
 
 ## Releases
 
-| Track | Released | Genre | Bandcamp |
-|---|---|---|---|
-| cognite | 2026-05-19 | Acid house | https://normaldj.bandcamp.com/track/cognite |
-| gain it easy | 2026-04-23 | Deep house · 128 BPM · 9:30 | https://normaldj.bandcamp.com/track/gain-it-easy |
-| break it down | 2026-06-01 | House | https://normaldj.bandcamp.com/track/normal-break-it-down |
-| motor city moves | 2025-03-24 | Detroit house | https://normaldj.bandcamp.com/track/motor-city-moves |
-| foster the floor | 2026-04-01 | House | https://normaldj.bandcamp.com/track/foster-the-floor |
-| intent | 2025-12-10 | Deep house | https://normaldj.bandcamp.com/track/intent |
+EPs: house of normalcy vol. 1 and vol. 2 (digital EPs, Normal Records); Foster The Club EP (Mona Records, 2026).
 
-## SoundCloud follower exclusives
+house of normalcy, vol. 1: https://normaldj.bandcamp.com/album/house-of-normalcy-vol-1
+house of normalcy, vol. 2: https://normaldj.bandcamp.com/album/house-of-normalcy-vol-2
 
-| Track | Posted | Genre | SoundCloud |
-|---|---|---|---|
-| tractor beam | 2026-09-07 | House / Detroit house | https://soundcloud.com/normaldj/tractor-beam |
-| hands up | 2026-08-29 | House | https://soundcloud.com/normaldj/hands-up |
-| angel | 2026-08 | House | https://soundcloud.com/normaldj/angel |
-| we play | 2026-08 | House | https://soundcloud.com/normaldj/we-play |
-| mantle | 2026-07 | Drum & Bass | https://soundcloud.com/normaldj/mantle |
+Singles: maniac, motor city moves, foster the floor, gain it easy, break it down, cognite, intent.
 
-## Vinyl
+Foster The Club EP: https://monarecords.bandcamp.com/album/normal-foster-the-club-ep
 
-*House of Normalcy* (NRML·V01) and *House of Normalcy Vol. 2* (NRML·V02) are 12-inch, 33⅓ RPM records on Normal Records. Vinyl is enquiry only at https://normalshouse.com/#vinyl. Enquire for availability, pricing and delivery. Volume 1 has gain it easy on Side A, and cognite and foster the floor on Side B. Volume 2 has maniac on Side A, and cognite and motor city moves on Side B. Both editions include a printed inner sleeve. Made in Bengaluru, Detroit in spirit.
+## Links
 
-## Contact
-
-Use the site enquiry form for vinyl, private music and demo access, and bookings: https://normalshouse.com/#contact. It opens an email to hello@normalshouse.com.
-
-For vinyl enquiries, name the record and include delivery city, country and quantity. Custom selections can include any normal tracks and should name at least two. Stream the catalogue on the site's releases section: https://normalshouse.com/#releases
-
-Music and demo requests are reviewed personally for DJs, labels, radio, press and collaborators. Booking enquiries should include the promoter, event, venue, proposed date, set format and budget.
-
-## Influences (musical reference points)
-
-Moodymann, Theo Parrish, Cajmere, Mike Dunn, Mike Huckaby, Rick Wilhite, Louie Vega, Kenny Dope.
+- Website (canonical): https://normalshouse.com/
+- Instagram: https://www.instagram.com/normal.dj/
+- SoundCloud: https://soundcloud.com/normaldj
+- Bandcamp: https://normaldj.bandcamp.com/
+- Spotify: https://open.spotify.com/artist/0ow5fWEBIvvrDVDai6No2a
+- Apple Music: https://music.apple.com/artist/normal/1804288244
+- Resident Advisor: https://ra.co/dj/normal-in
+- YouTube: https://www.youtube.com/@normal080
+- Mixcloud: https://www.mixcloud.com/normaldj/
+- Press kit: https://normalshouse.com/?press=1
+- Contact: hello@normalshouse.com
