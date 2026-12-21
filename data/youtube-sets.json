@@ -12,11 +12,6 @@
   },
   "videos": [
     {
-      "id": "TEqNjcPukZo",
-      "title": "housier than thou",
-      "published": "2026-12-21T08:35:00+05:30"
-    },
-    {
       "id": "4VBRmvReCWI",
       "title": "DustyShowbiz w/ interfluve ft. normal",
       "published": "2026-12-06T07:00:03+00:00"
@@ -30,6 +25,11 @@
       "id": "79-ht19aLM8",
       "title": "Juan Atkins Forever | Detroit House, Techno & Electro -- normal - Live Stream - part 1",
       "published": "2026-11-02T20:05:11+00:00"
+    },
+    {
+      "id": "TEqNjcPukZo",
+      "title": "housier than thou",
+      "published": "2026-12-21T08:35:00+05:30"
     }
   ]
 }
