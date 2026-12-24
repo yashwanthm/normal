@@ -76,6 +76,8 @@ def render(page, config):
     manual = replace_region(replace_region(page, BUTTONS, ''), PANELS, '')
     existing = set(re.findall(r'youtube\.com/embed/([A-Za-z0-9_-]{11})(?:[?"&])', manual))
     videos = [v for v in config['videos'] if v['id'] not in existing]
+    pinned_video_id = config.get('pinned_video_id')
+    videos.sort(key=lambda video: video['id'] != pinned_video_id)
     if not videos:
         raise ValueError('No additional playlist videos; keeping current website')
     buttons, panels = [], []

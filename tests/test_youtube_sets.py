@@ -47,6 +47,19 @@ class SyncTests(unittest.TestCase):
         self.assertEqual(sync.merge_videos([new, old], [old]), [new, old])
         self.assertEqual(sync.merge_videos([new], [old]), [new, old])
 
+    def test_pinned_set_stays_first_when_the_feed_adds_a_video(self):
+        pinned = sync.parse_feed(feed(video='abcdefghijk'), PLAYLIST)[0]
+        current = sync.parse_feed(feed(video='lmnopqrstuv'), PLAYLIST)
+        config = {
+            'pinned_video_id': pinned['id'],
+            'videos': sync.merge_videos(current, [pinned]),
+        }
+        result = sync.render(page(), config)
+        self.assertIn('aria-pressed="true" aria-controls="set-yt-abcdefghijk"', result)
+        self.assertIn('aria-pressed="false" aria-controls="set-yt-lmnopqrstuv"', result)
+        self.assertLess(result.index('aria-controls="set-yt-abcdefghijk"'),
+                        result.index('aria-controls="set-yt-lmnopqrstuv"'))
+
     def test_wrong_or_empty_feed_preserves_live_files(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
