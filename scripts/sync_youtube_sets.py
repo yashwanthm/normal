@@ -6,13 +6,16 @@ import html
 import json
 from pathlib import Path
 import re
+import sys
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
 NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015'}
 BUTTONS = ('<!-- youtube-set-buttons:start -->', '<!-- youtube-set-buttons:end -->')
 PANELS = ('<!-- youtube-set-panels:start -->', '<!-- youtube-set-panels:end -->')
+RETRYABLE_HTTP_CODES = {408, 429, 500, 502, 503, 504}
 
 
 def parse_feed(xml, playlist_id):
@@ -40,15 +43,19 @@ def fetch_feed(playlist_id):
     if not re.fullmatch(r'PL[A-Za-z0-9_-]+', playlist_id):
         raise ValueError('Invalid playlist ID')
     url = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + playlist_id
-    for attempt in range(3):
+    request = urllib.request.Request(url, headers={'User-Agent': 'normalshouse-playlist-sync/1.0'})
+    for retry_delay in (15, 45, 120, None):
         try:
-            request = urllib.request.Request(url, headers={'User-Agent': 'normalshouse-playlist-sync/1.0'})
             with urllib.request.urlopen(request, timeout=30) as response:
                 return response.read()
-        except OSError:
-            if attempt == 2:
+        except OSError as error:
+            if retry_delay is None:
                 raise
-            time.sleep(2 ** attempt)
+            if isinstance(error, urllib.error.HTTPError) and error.code not in RETRYABLE_HTTP_CODES:
+                raise
+            print(f'YouTube playlist fetch failed ({error}). Retrying in {retry_delay}s.',
+                  file=sys.stderr, flush=True)
+            time.sleep(retry_delay)
 
 
 def merge_videos(current, previous):

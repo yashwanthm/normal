@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import call, patch
+from urllib.error import HTTPError
 
 spec = importlib.util.spec_from_file_location('sync', Path(__file__).parents[1] / 'scripts/sync_youtube_sets.py')
 sync = importlib.util.module_from_spec(spec)
@@ -25,6 +27,40 @@ def page():
 
 
 class SyncTests(unittest.TestCase):
+    @patch.object(sync.time, 'sleep')
+    @patch.object(sync.urllib.request, 'urlopen')
+    def test_youtube_503_retries_with_backoff_and_reads_recovered_feed(self, open_url, sleep):
+        unavailable = HTTPError('https://www.youtube.com', 503, 'Service Unavailable', None, None)
+        response = open_url.return_value
+        response.__enter__.return_value.read.return_value = feed()
+        open_url.side_effect = [unavailable, unavailable, unavailable, response]
+
+        self.assertEqual(sync.fetch_feed(PLAYLIST), feed())
+        self.assertEqual(open_url.call_count, 4)
+        self.assertEqual(sleep.call_args_list, [call(15), call(45), call(120)])
+
+    @patch.object(sync.time, 'sleep')
+    @patch.object(sync.urllib.request, 'urlopen')
+    def test_persistent_youtube_503_fails_after_retries(self, open_url, sleep):
+        open_url.side_effect = HTTPError('https://www.youtube.com', 503, 'Service Unavailable', None, None)
+
+        with self.assertRaises(HTTPError):
+            sync.fetch_feed(PLAYLIST)
+
+        self.assertEqual(open_url.call_count, 4)
+        self.assertEqual(sleep.call_count, 3)
+
+    @patch.object(sync.time, 'sleep')
+    @patch.object(sync.urllib.request, 'urlopen')
+    def test_youtube_404_fails_without_retrying(self, open_url, sleep):
+        open_url.side_effect = HTTPError('https://www.youtube.com', 404, 'Not Found', None, None)
+
+        with self.assertRaises(HTTPError):
+            sync.fetch_feed(PLAYLIST)
+
+        open_url.assert_called_once()
+        sleep.assert_not_called()
+
     def test_feed_text_is_escaped_and_manual_content_preserved(self):
         config = {'videos': sync.parse_feed(feed(), PLAYLIST)}
         result = sync.render(page(), config)
